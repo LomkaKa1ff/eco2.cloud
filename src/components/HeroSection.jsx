@@ -24,62 +24,60 @@ export function HeroSection({
 
   return (
     <section id="concept" className="site-shell vercel-rail section-space">
-      <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-10 xl:gap-x-14">
+        <div className="min-w-0">
           <h1
             id="main-heading"
             tabIndex={-1}
-            className="text-[clamp(2.75rem,1.4rem+4.2vw,4.85rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-[var(--ink-primary)] focus:outline-none"
+            className="text-[clamp(2.75rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-[var(--ink-primary)] focus:outline-none"
           >
             <EditorialLine delay={0.02}>{t.line1}</EditorialLine>
             <EditorialLine delay={0.1}>{t.line2}</EditorialLine>
           </h1>
+          <EditorialFade
+            inView={false}
+            delay={0.18}
+            y={12}
+            className="mt-6"
+          >
+            <p className="max-w-[40ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+              {t.lead}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <a
+                href="#air"
+                className="primary-cta r-pill inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-[background-color,transform] duration-200 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              >
+                <span>{t.ctaPrimary}</span>
+                <ArrowDownRight size={16} weight="bold" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#journey"
+                className="group inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border-b border-[var(--border-strong)] pb-0.5 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--ink-primary)]"
+              >
+                <span>{t.ctaSecondary}</span>
+                <ArrowUpRight
+                  size={15}
+                  weight="regular"
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+            </div>
+          </EditorialFade>
         </div>
 
-        <EditorialFade
-          inView={false}
-          delay={0.18}
-          y={12}
-          className="flex flex-col justify-end lg:col-span-5"
-        >
-          <p className="max-w-[40ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-            {t.lead}
-          </p>
+        <div className="min-w-0">
+          <SensorConcept3D
+            co2Ppm={co2Ppm}
+            underglow={underglow}
+            onToggleUnderglow={onToggleUnderglow}
+          />
+        </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-6">
-            <a
-              href="#air"
-              className="primary-cta r-pill inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-ink)] no-underline transition-[background-color,transform] duration-200 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
-            >
-              <span>{t.ctaPrimary}</span>
-              <ArrowDownRight size={16} weight="bold" aria-hidden="true" />
-            </a>
-
-            <a
-              href="#journey"
-              className="group inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border-b border-[var(--border-strong)] pb-0.5 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors hover:border-[var(--ink-primary)]"
-            >
-              <span>{t.ctaSecondary}</span>
-              <ArrowUpRight
-                size={15}
-                weight="regular"
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </div>
-        </EditorialFade>
-      </div>
-
-      {/* Studio 3D Concept Stage + Synchronized Top CO2 Slider */}
-      <div className="mt-10 space-y-6">
-        <SensorConcept3D
-          co2Ppm={co2Ppm}
-          underglow={underglow}
-          onToggleUnderglow={onToggleUnderglow}
-        />
-
-        <div className="r-panel surface-card p-6">
+        <div className="r-panel surface-card p-6 lg:col-start-2">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="inline-flex items-center gap-2" aria-hidden="true">

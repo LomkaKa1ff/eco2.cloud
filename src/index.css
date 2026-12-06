@@ -80,6 +80,10 @@
     text-wrap: pretty;
   }
 
+  :where(a:any-link, button, summary, [role='button'], [role='tab'], input[type='button'], input[type='submit'], input[type='reset']):not(:disabled, [aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   :where(a:any-link, button, input, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
@@ -94,21 +98,9 @@
 /* Unified Vercel-inspired structural grid & spacing system */
 .site-shell {
   width: 100%;
-  max-width: 72rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .site-shell {
-    padding-inline: 2.25rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .vercel-rail {
-    border-inline: 1px solid var(--border-subtle);
-  }
+  padding-inline: clamp(1.25rem, 3vw, 4.5rem);
 }
 
 /* Subtle Vercel + crosshair markers at structural intersections */

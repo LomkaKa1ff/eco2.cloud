@@ -144,8 +144,8 @@ function buildStudioSoftboxEnv(THREE, pmrem) {
 
 function FallbackConceptView({ state, underglow }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
-      <div className="r-pill relative flex h-24 w-72 items-center justify-center border border-white/20 bg-[#F4F4F6] shadow-2xl">
+    <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+      <div className="r-pill relative flex h-16 w-full max-w-72 items-center justify-center border border-white/20 bg-[#F4F4F6] shadow-2xl sm:h-24">
         <div className="flex items-center gap-4">
           {state.leds.map((colorName, idx) => (
             <span
@@ -731,7 +731,7 @@ export function SensorConcept3D({
     <div className="r-panel surface-frame overflow-hidden border border-[var(--border-subtle)] bg-[#0B0C0E] shadow-[0_24px_60px_-18px_rgba(0,0,0,0.35)]">
       <div
         ref={mountRef}
-        className="h-[350px] w-full sm:h-[450px] lg:h-[510px]"
+        className="aspect-video w-full"
         aria-label={t.canvasAria(airState.ppm)}
       >
         {!webglReady && <FallbackConceptView state={airState} underglow={underglow} />}
