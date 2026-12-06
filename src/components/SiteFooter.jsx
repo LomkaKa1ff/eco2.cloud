@@ -1,22 +1,10 @@
 import React from 'react';
-import {
-  FacebookLogo,
-  GithubLogo,
-  InstagramLogo,
-  XLogo,
-} from '@phosphor-icons/react';
 import { SOCIAL_LINKS, getCopy } from '../data/airContent';
 import { RouteLink, useRouter } from '../router';
 import { BrandMark } from './BrandMark';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeToggle } from './ThemeToggle';
-
-const SOCIAL_ICON = {
-  Instagram: InstagramLogo,
-  Facebook: FacebookLogo,
-  X: XLogo,
-  GitHub: GithubLogo,
-};
+import { SOCIAL_ICON_PATHS } from './socialIconPaths';
 
 export function SiteFooter() {
   const { lang } = useRouter();
@@ -57,7 +45,6 @@ export function SiteFooter() {
 
             <div className="flex items-center gap-2" aria-label="Social links">
               {SOCIAL_LINKS.map((item) => {
-                const Icon = SOCIAL_ICON[item.name];
                 return (
                   <a
                     key={item.name}
@@ -67,7 +54,9 @@ export function SiteFooter() {
                     aria-label={item.label}
                     className="r-pill inline-flex h-9 w-9 items-center justify-center border border-[var(--border-subtle)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                   >
-                    <Icon size={16} weight="regular" aria-hidden="true" />
+                    <svg width={17} height={17} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d={SOCIAL_ICON_PATHS[item.name]} />
+                    </svg>
                   </a>
                 );
               })}
